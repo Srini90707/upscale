@@ -116,10 +116,14 @@ app.post('/api/estimate', (req, res, next) => {
 app.post('/api/leads', leadLimiter, validateLead, async (req, res, next) => {
   try {
     const leadData = req.body;
-    const { answers, features } = leadData;
+    const { answers = {}, features = [] } = leadData;
+    const projectType = leadData.projectType || answers.project_type || 'Custom Project';
+    if (!answers.project_type) {
+      answers.project_type = projectType;
+    }
 
     // 1. Deterministically calculate estimate on backend
-    const estimate = estimationService.calculateEstimate(answers.project_type, features);
+    const estimate = estimationService.calculateEstimate(projectType, features);
 
     // 2. Persist lead in database
     const dbResult = await leadService.saveLead(leadData, estimate);

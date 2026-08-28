@@ -435,6 +435,7 @@
         
         // Auto-detect template feature mapping
         state.suggestedTemplate = resData.data.suggestedTemplate;
+        state.answers['project_type'] = resData.data.projectCategory || resData.data.suggestedTemplate;
         
         // Move to Discovery Questionnaire
         state.currentStep = 'discovery';
@@ -629,7 +630,11 @@
     const card = document.createElement('div');
     card.className = 'chatbot-summary-card';
 
+    const resolvedProjectType = state.answers['project_type'] || state.suggestedTemplate || 'Custom Project';
+    state.answers['project_type'] = resolvedProjectType;
+
     const sections = [
+      { label: 'Project Type', val: resolvedProjectType },
       { label: 'Project Idea', val: state.projectIdea },
       { label: 'Target Platform', val: state.answers['platform'] || 'Web' }
     ];
@@ -768,11 +773,15 @@
       submitBtn.disabled = true;
       submitBtn.textContent = 'Submitting...';
 
+      const resolvedType = state.answers['project_type'] || state.suggestedTemplate || 'Custom Project';
+      state.answers['project_type'] = resolvedType;
+
       const leadPayload = {
         name,
         email,
         phone: phone || null,
         projectIdea: state.projectIdea,
+        projectType: resolvedType,
         answers: state.answers,
         features: state.selectedFeatures,
         technologies: state.recommendedTech

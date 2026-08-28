@@ -55,8 +55,9 @@ function generateWhatsAppHandoffUrl(leadData, estimate) {
   const targetPhone = rawPhone.replace(/\D/g, '');
 
   const answers = leadData.answers || {};
+  const projectType = answers['project_type'] || leadData.projectType || 'Custom Project';
   const answersText = [
-    `• *Project Type:* ${answers['project_type'] || 'N/A'}`,
+    `• *Project Type:* ${projectType}`,
     `• *Target Users:* ${answers['target_users'] || 'N/A'}`,
     `• *Platform:* ${answers['platform'] || 'N/A'}`,
     `• *User Scale:* ${answers['scale'] || 'N/A'}`,
